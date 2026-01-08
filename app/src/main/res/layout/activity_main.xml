@@ -1,0 +1,619 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F6FA">
+
+    <!-- ============================================================== -->
+    <!-- MAIN APP CONTENT (Home & Profile & Navigation) -->
+    <!-- ============================================================== -->
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- CONTENT CONTAINER (Holds Home and Profile Views) -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="80dp">
+
+            <!-- 1. HOME SCREEN LAYOUT -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/layoutHome"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="16dp"
+                android:visibility="visible">
+
+                <!-- Date Header -->
+                <TextView
+                    android:id="@+id/tvDateHeader"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Today, December 1st"
+                    android:textColor="#1D1D1D"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- Scrollable Calendar -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvCalendar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:orientation="horizontal"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_constraintTop_toBottomOf="@id/tvDateHeader"
+                    tools:listitem="@layout/item_calendar_day" />
+
+                <!-- Daily Progress -->
+                <ProgressBar
+                    android:id="@+id/progressBarDaily"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="24dp"
+                    android:progress="30"
+                    android:progressTint="#22C55E"
+                    app:layout_constraintTop_toBottomOf="@id/rvCalendar" />
+
+                <TextView
+                    android:id="@+id/tvProgressText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="30% of habits completed"
+                    android:textColor="#8A8A8A"
+                    android:textSize="12sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/progressBarDaily" />
+
+                <!-- Habits List -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvHabits"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="16dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvProgressText"
+                    tools:listitem="@layout/item_habit" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- 2. PROFILE SCREEN LAYOUT -->
+            <ScrollView
+                android:id="@+id/layoutProfile"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="16dp"
+                android:visibility="gone"
+                tools:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <!-- Streak Card -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="100dp"
+                        android:layout_marginTop="16dp"
+                        app:cardBackgroundColor="#FFA726"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="4dp">
+
+                        <TextView
+                            android:id="@+id/tvStreak"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:text="Your progress streak is 0\ndays 🔥"
+                            android:textColor="#FFFFFF"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Avatar -->
+                    <ImageView
+                        android:layout_width="100dp"
+                        android:layout_height="100dp"
+                        android:layout_marginTop="24dp"
+                        android:background="@android:drawable/btn_default_small"
+                        android:src="@android:drawable/ic_menu_myplaces"
+                        app:tint="#8A8A8A" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="User Name"
+                        android:textColor="#1D1D1D"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Joined July 2024"
+                        android:textColor="#8A8A8A"
+                        android:textSize="14sp" />
+
+                    <!-- Menu Options -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="2dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:padding="16dp"
+                                android:text="Invite Friends"
+                                android:drawablePadding="10dp"
+                                android:textColor="#1D1D1D"
+                                app:drawableStartCompat="@android:drawable/ic_menu_share" />
+
+                            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E0E0E0"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:padding="16dp"
+                                android:text="Contact Us"
+                                android:drawablePadding="10dp"
+                                android:textColor="#1D1D1D"
+                                app:drawableStartCompat="@android:drawable/ic_dialog_email" />
+
+                            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E0E0E0"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:padding="16dp"
+                                android:text="Log Out"
+                                android:drawablePadding="10dp"
+                                android:textColor="#FF0000"
+                                app:drawableStartCompat="@android:drawable/ic_lock_power_off" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Chart Container -->
+                    <LinearLayout
+                        android:id="@+id/chartContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="120dp"
+                        android:layout_marginTop="16dp"
+                        android:orientation="horizontal"
+                        android:gravity="bottom"
+                        android:weightSum="7">
+
+                        <!-- layout created 7 times -->
+                        <include layout="@layout/item_chart_bar" android:id="@+id/bar1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+                        <include layout="@layout/item_chart_bar" android:id="@+id/bar2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+                        <include layout="@layout/item_chart_bar" android:id="@+id/bar3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+                        <include layout="@layout/item_chart_bar" android:id="@+id/bar4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+                        <include layout="@layout/item_chart_bar" android:id="@+id/bar5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+                        <include layout="@layout/item_chart_bar" android:id="@+id/bar6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+                        <include layout="@layout/item_chart_bar" android:id="@+id/bar7" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+            </ScrollView>
+
+        </FrameLayout>
+
+        <!-- BOTTOM NAVIGATION BAR -->
+        <com.google.android.material.bottomappbar.BottomAppBar
+            android:id="@+id/bottomAppBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:backgroundTint="#FFFFFF"
+            app:fabCradleMargin="10dp"
+            app:fabCradleRoundedCornerRadius="20dp"
+            app:fabCradleVerticalOffset="10dp"
+            app:fabAlignmentMode="center">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <!-- Home Tab (Left) -->
+                <ImageView
+                    android:id="@+id/navHome"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:scaleType="centerInside"
+                    android:src="@android:drawable/ic_menu_view"
+                    app:tint="#3B82F6"
+                    android:contentDescription="Home"/>
+
+                <!-- Invisible Spacer -->
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:visibility="invisible" />
+
+                <!-- Profile Tab (Right) -->
+                <ImageView
+                    android:id="@+id/navProfile"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:scaleType="centerInside"
+                    android:src="@android:drawable/ic_menu_myplaces"
+                    app:tint="#8A8A8A"
+                    android:contentDescription="Profile"/>
+            </LinearLayout>
+        </com.google.android.material.bottomappbar.BottomAppBar>
+
+        <!-- Anchored to BottomAppBar -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabAdd"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#22C55E"
+            android:src="@android:drawable/ic_input_add"
+            app:layout_anchor="@id/bottomAppBar"
+            app:tint="#FFFFFF"
+            android:contentDescription="Add Habit"/>
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+    <!-- ============================================================== -->
+    <!-- 3. ADD HABIT OVERLAY (PDF Style) -->
+    <!-- ============================================================== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layoutAddHabit"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#FFFFFF"
+        android:clickable="true"
+        android:focusable="true"
+        android:padding="24dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <!-- 1. HEADER -->
+        <TextView
+            android:id="@+id/tvAddTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add Habit"
+            android:textColor="#1D1D1D"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/btnCloseAdd"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:clickable="true"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="#8A8A8A" />
+
+        <!-- 2. SCROLLABLE CONTENT -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="16dp"
+            app:layout_constraintBottom_toTopOf="@+id/layoutButtons"
+            app:layout_constraintTop_toBottomOf="@id/tvAddTitle">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Habit Name -->
+                <TextView
+                    android:id="@+id/lblHabitName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Habit Name"
+                    android:textColor="#1D1D1D"
+                    android:textStyle="bold"
+                    android:textSize="14sp"/>
+
+                <EditText
+                    android:id="@+id/etHabitName"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_input_rounded"
+                    android:hint="e.g., Read 10 pages"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:textColor="#000000"
+                    android:textSize="16sp"/>
+
+                <TextView
+                    android:id="@+id/lblColor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="Color"
+                    android:textColor="#1D1D1D"
+                    android:textStyle="bold"
+                    android:textSize="14sp"/>
+
+                <LinearLayout
+                    android:id="@+id/colorRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <!-- Using CardView to get perfect rounded circles -->
+                    <!-- 1. Red -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="45dp" android:layout_height="45dp"
+                        app:cardCornerRadius="22dp" app:cardBackgroundColor="#F44336"
+                        app:cardElevation="0dp" android:layout_marginEnd="12dp"/>
+                    <!-- 2. Orange -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="45dp" android:layout_height="45dp"
+                        app:cardCornerRadius="22dp" app:cardBackgroundColor="#FF9800"
+                        app:cardElevation="0dp" android:layout_marginEnd="12dp"/>
+                    <!-- 3. Yellow -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="45dp" android:layout_height="45dp"
+                        app:cardCornerRadius="22dp" app:cardBackgroundColor="#FFEB3B"
+                        app:cardElevation="0dp" android:layout_marginEnd="12dp"/>
+                    <!-- 4. Green -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="45dp" android:layout_height="45dp"
+                        app:cardCornerRadius="22dp" app:cardBackgroundColor="#4CAF50"
+                        app:cardElevation="0dp" android:layout_marginEnd="12dp"/>
+                    <!-- 5. Blue -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="45dp" android:layout_height="45dp"
+                        app:cardCornerRadius="22dp" app:cardBackgroundColor="#2196F3"
+                        app:cardElevation="0dp" android:layout_marginEnd="12dp"/>
+                    <!-- 6. Purple -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="45dp" android:layout_height="45dp"
+                        app:cardCornerRadius="22dp" app:cardBackgroundColor="#9C27B0"
+                        app:cardElevation="0dp"/>
+                </LinearLayout>
+
+                <!-- Priority (1, 2, 3, 4) -->
+                <TextView
+                    android:id="@+id/lblPriority"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="Priority"
+                    android:textColor="#1D1D1D"
+                    android:textStyle="bold"
+                    android:textSize="14sp"/>
+
+                <LinearLayout
+                    android:id="@+id/priorityRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <!-- Button 1 -->
+                    <Button
+                        android:layout_width="55dp" android:layout_height="55dp"
+                        android:text="1" android:textSize="18sp"
+                        android:backgroundTint="#E0E0E0" android:textColor="#000000"
+                        android:layout_marginEnd="12dp"
+                        app:cornerRadius="12dp" android:insetTop="0dp" android:insetBottom="0dp"/>
+                    <!-- Button 2 -->
+                    <Button
+                        android:layout_width="55dp" android:layout_height="55dp"
+                        android:text="2" android:textSize="18sp"
+                        android:backgroundTint="#E0E0E0" android:textColor="#000000"
+                        android:layout_marginEnd="12dp"
+                        app:cornerRadius="12dp" android:insetTop="0dp" android:insetBottom="0dp"/>
+                    <!-- Button 3 -->
+                    <Button
+                        android:layout_width="55dp" android:layout_height="55dp"
+                        android:text="3" android:textSize="18sp"
+                        android:backgroundTint="#E0E0E0" android:textColor="#000000"
+                        android:layout_marginEnd="12dp"
+                        app:cornerRadius="12dp" android:insetTop="0dp" android:insetBottom="0dp"/>
+                    <!-- Button 4 -->
+                    <Button
+                        android:layout_width="55dp" android:layout_height="55dp"
+                        android:text="4" android:textSize="18sp"
+                        android:backgroundTint="#E0E0E0" android:textColor="#000000"
+                        app:cornerRadius="12dp" android:insetTop="0dp" android:insetBottom="0dp"/>
+                </LinearLayout>
+
+                <!-- Frequency Label -->
+                <TextView
+                    android:id="@+id/lblFreq"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="Frequency"
+                    android:textColor="#1D1D1D"
+                    android:textStyle="bold"
+                    android:textSize="14sp"/>
+
+                <!-- Daily / Custom Toggle Buttons -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="12dp">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnFreqDaily"
+                        android:layout_width="0dp"
+                        android:layout_height="50dp"
+                        android:layout_weight="1"
+                        android:text="Daily"
+                        android:textAllCaps="false"
+                        android:backgroundTint="#FFFFFF"
+                        android:textColor="#000000"
+                        android:layout_marginEnd="8dp"
+                        app:strokeColor="#E0E0E0"
+                        app:strokeWidth="1dp"
+                        app:cornerRadius="10dp"
+                        style="?attr/materialButtonOutlinedStyle"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnFreqCustom"
+                        android:layout_width="0dp"
+                        android:layout_height="50dp"
+                        android:layout_weight="1"
+                        android:text="Custom"
+                        android:textAllCaps="false"
+                        android:backgroundTint="#F3F4F6"
+                        android:textColor="#8A8A8A"
+                        app:cornerRadius="10dp"
+                        app:elevation="0dp"/>
+                </LinearLayout>
+
+                <!-- Select Days Row -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Select days:"
+                    android:textColor="#8A8A8A"
+                    android:textSize="12sp"/>
+
+                <LinearLayout
+                    android:id="@+id/daysRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_horizontal"
+                    android:weightSum="7">
+
+                    <!-- Day 1: Mon -->
+                    <TextView
+                        android:id="@+id/dayMon"
+                        android:layout_width="40dp" android:layout_height="40dp"
+                        android:background="@drawable/circle_day_unselected"
+                        android:gravity="center"
+                        android:text="M" android:textColor="#8A8A8A" android:textSize="14sp"
+                        android:layout_marginEnd="4dp"/>
+
+                    <!-- Day 2: Tue -->
+                    <TextView
+                        android:id="@+id/dayTue"
+                        android:layout_width="40dp" android:layout_height="40dp"
+                        android:background="@drawable/circle_day_unselected"
+                        android:gravity="center"
+                        android:text="T" android:textColor="#8A8A8A" android:textSize="14sp"
+                        android:layout_marginEnd="4dp"/>
+
+                    <!-- Day 3: Wed -->
+                    <TextView
+                        android:id="@+id/dayWed"
+                        android:layout_width="40dp" android:layout_height="40dp"
+                        android:background="@drawable/circle_day_unselected"
+                        android:gravity="center"
+                        android:text="W" android:textColor="#8A8A8A" android:textSize="14sp"
+                        android:layout_marginEnd="4dp"/>
+
+                    <!-- Day 4: Thu -->
+                    <TextView
+                        android:id="@+id/dayThu"
+                        android:layout_width="40dp" android:layout_height="40dp"
+                        android:background="@drawable/circle_day_unselected"
+                        android:gravity="center"
+                        android:text="T" android:textColor="#8A8A8A" android:textSize="14sp"
+                        android:layout_marginEnd="4dp"/>
+
+                    <!-- Day 5: Fri -->
+                    <TextView
+                        android:id="@+id/dayFri"
+                        android:layout_width="40dp" android:layout_height="40dp"
+                        android:background="@drawable/circle_day_unselected"
+                        android:gravity="center"
+                        android:text="F" android:textColor="#8A8A8A" android:textSize="14sp"
+                        android:layout_marginEnd="4dp"/>
+
+                    <!-- Day 6: Sat -->
+                    <TextView
+                        android:id="@+id/daySat"
+                        android:layout_width="40dp" android:layout_height="40dp"
+                        android:background="@drawable/circle_day_unselected"
+                        android:gravity="center"
+                        android:text="S" android:textColor="#8A8A8A" android:textSize="14sp"
+                        android:layout_marginEnd="4dp"/>
+
+                    <!-- Day 7: Sun -->
+                    <TextView
+                        android:id="@+id/daySun"
+                        android:layout_width="40dp" android:layout_height="40dp"
+                        android:background="@drawable/circle_day_unselected"
+                        android:gravity="center"
+                        android:text="S" android:textColor="#8A8A8A" android:textSize="14sp"/>
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="40dp"/>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- 3. ACTION BUTTONS -->
+        <LinearLayout
+            android:id="@+id/layoutButtons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <Button
+                android:id="@+id/btnCancel"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:text="Cancel"
+                android:textAllCaps="false"
+                android:textColor="#1D1D1D"
+                android:backgroundTint="#F3F4F6"
+                android:layout_marginEnd="16dp"
+                app:cornerRadius="12dp"
+                app:elevation="0dp"/>
+
+            <Button
+                android:id="@+id/btnCreate"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:text="Create"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#3B82F6"
+                app:cornerRadius="12dp"/>
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</FrameLayout>

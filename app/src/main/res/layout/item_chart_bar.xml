@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal|bottom">
+
+    <!-- The Colored Bar (Height will be set in Java) -->
+    <View
+        android:id="@+id/viewBar"
+        android:layout_width="12dp"
+        android:layout_height="50dp"
+        android:background="@drawable/bg_bar_rounded"
+        android:backgroundTint="#E0E0E0"/>
+
+    <!-- The Day Label (M, T, W...) -->
+    <TextView
+        android:id="@+id/tvBarDay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="M"
+        android:textSize="10sp"
+        android:textColor="#8A8A8A"
+        android:layout_marginTop="8dp"/>
+</LinearLayout>
